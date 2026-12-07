@@ -46,7 +46,7 @@ Source code for the [YouTube video series](https://www.youtube.com/playlist?list
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/devteria/spring-ai-chat-bot
 cd spring-ai-chat-bot
 ```
 
