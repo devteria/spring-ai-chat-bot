@@ -2,6 +2,12 @@ spring:
   application:
     name: spring-ai-chat-bot
 
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DBMS_CONNECTION:jdbc:postgresql://localhost:5432}/spring-ai-chat-bot
+    username: ${DBMS_USERNAME:postgres}
+    password: ${DBMS_PASSWORD:postgres}
+
   ai:
     model:
       chat: google-genai
@@ -10,3 +16,7 @@ spring:
         api-key: ${GOOGLE_API_KEY}
         chat:
           model: gemini-flash-lite-latest
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always

@@ -1,4 +1,4 @@
 package com.devteria.spring_ai_chat_bot.controller.model;
 
-public record ChatParam(String message) {
+public record ChatParam(String session, String message) {
 }
