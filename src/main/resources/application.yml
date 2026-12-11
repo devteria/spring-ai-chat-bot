@@ -7,6 +7,9 @@ spring:
     url: ${DBMS_CONNECTION:jdbc:postgresql://localhost:5432}/spring-ai-chat-bot
     username: ${DBMS_USERNAME:postgres}
     password: ${DBMS_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
 
   ai:
     model:
