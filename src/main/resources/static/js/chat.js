@@ -32,51 +32,51 @@
     };
 
     // ----- MOCK API: sessions kept in the browser (lost on reload) -----
-    const mockSessions = [];
-    const mockMessages = {};
-    const mockMessage = (sessionId, type, content) => ({
-        id: crypto.randomUUID(), sessionId, type, content, createdAt: new Date().toISOString(),
-    });
-
-    const api = {
-        async createSession(name) {
-            const session = { id: crypto.randomUUID(), userId: 'guest', name };
-            mockSessions.unshift(session);
-            mockMessages[session.id] = [];
-            return session;
-        },
-        async getSessions() {
-            return [...mockSessions];
-        },
-        async getMessages(sessionId) {
-            return [...(mockMessages[sessionId] ?? [])];
-        },
-        async chat(sessionId, message) {
-            const data = await postChat(sessionId, message);
-            mockMessages[sessionId]?.push(
-                mockMessage(sessionId, 'USER', message),
-                mockMessage(sessionId, 'ASSISTANT', data.message ?? ''));
-            return data;
-        },
-    };
-
-    // ----- REAL API: Spring session endpoints -----
-    // const request = async (method, url, body) => {
-    //     const res = await fetch(url, {
-    //         method,
-    //         headers: body ? { 'Content-Type': 'application/json' } : undefined,
-    //         body: body ? JSON.stringify(body) : undefined,
-    //     });
-    //     if (!res.ok) throw new Error(`${method} ${url} responded ${res.status}`);
-    //     return res.json();
-    // };
+    // const mockSessions = [];
+    // const mockMessages = {};
+    // const mockMessage = (sessionId, type, content) => ({
+    //     id: crypto.randomUUID(), sessionId, type, content, createdAt: new Date().toISOString(),
+    // });
     //
     // const api = {
-    //     createSession: (name) => request('POST', '/sessions', { name }),
-    //     getSessions: () => request('GET', '/sessions'),
-    //     getMessages: (sessionId) => request('GET', `/sessions/${encodeURIComponent(sessionId)}/messages`),
-    //     chat: (sessionId, message) => postChat(sessionId, message),
+    //     async createSession(name) {
+    //         const session = { id: crypto.randomUUID(), userId: 'guest', name };
+    //         mockSessions.unshift(session);
+    //         mockMessages[session.id] = [];
+    //         return session;
+    //     },
+    //     async getSessions() {
+    //         return [...mockSessions];
+    //     },
+    //     async getMessages(sessionId) {
+    //         return [...(mockMessages[sessionId] ?? [])];
+    //     },
+    //     async chat(sessionId, message) {
+    //         const data = await postChat(sessionId, message);
+    //         mockMessages[sessionId]?.push(
+    //             mockMessage(sessionId, 'USER', message),
+    //             mockMessage(sessionId, 'ASSISTANT', data.message ?? ''));
+    //         return data;
+    //     },
     // };
+
+    // ----- REAL API: Spring session endpoints -----
+    const request = async (method, url, body) => {
+        const res = await fetch(url, {
+            method,
+            headers: body ? { 'Content-Type': 'application/json' } : undefined,
+            body: body ? JSON.stringify(body) : undefined,
+        });
+        if (!res.ok) throw new Error(`${method} ${url} responded ${res.status}`);
+        return res.json();
+    };
+
+    const api = {
+        createSession: (name) => request('POST', '/sessions', { name }),
+        getSessions: () => request('GET', '/sessions'),
+        getMessages: (sessionId) => request('GET', `/sessions/${encodeURIComponent(sessionId)}/messages`),
+        chat: (sessionId, message) => postChat(sessionId, message),
+    };
 
     // =====================================================================
     // State
